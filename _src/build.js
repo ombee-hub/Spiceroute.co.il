@@ -655,15 +655,29 @@ ${pageHero('הזמנות ובירורים', 'צרו איתנו קשר', 'DSC0888
 </section>`,
 });
 
+// legal pages — layout like the Agrosoft site / OMBee demo: title band, intro box, "on this page", sections with a side bar
+const legalBody = (L, tocLabel) => `
+<section class="legal-hero">
+  <div class="wrap"><h1>${L.title}</h1><p>${L.subtitle}</p></div>
+</section>
+<section class="sec legal">
+  <div class="wrap legal__wrap">
+    <div class="legal__intro"><b>${L.updated}</b><p>${L.intro}</p></div>
+    <nav class="legal__toc" aria-label="${tocLabel}">
+      <h2>${tocLabel}</h2>
+      <ol>${L.sections.map(s => `<li><a href="#${s.id}">${s.title}</a></li>`).join('')}</ol>
+    </nav>
+    ${L.sections.map(s => `
+    <section class="legal__sec" id="${s.id}">
+      <h2>${s.title}</h2>${s.html}
+    </section>`).join('')}
+  </div>
+</section>`;
+
 // ---- LEGAL ----
 for (const [file, key] of [['terms.html', 'terms'], ['privacy.html', 'privacy'], ['accessibility.html', 'accessibility']]) {
   const L = legal[key];
-  page(file, {
-    title: L.title, desc: `${L.title} – ${site.name}`,
-    body: `
-<section class="legal-hero"><div class="wrap"><p class="eyebrow">${site.name}</p><h1>${L.title}</h1><p>${L.updated}</p></div></section>
-<section class="sec"><div class="wrap"><article class="prose prose--legal">${L.html}</article></div></section>`,
-  });
+  page(file, { title: L.title, desc: `${L.title} – ${site.name}`, body: legalBody(L, 'בעמוד זה') });
 }
 
 // ---- THANK YOU ----
@@ -968,12 +982,7 @@ ${pageHero('Reservations & inquiries', 'Contact Us', 'DSC08886.webp', 'For us, h
 // ---- LEGAL ----
 for (const [file, key] of [['terms.html', 'terms'], ['privacy.html', 'privacy'], ['accessibility.html', 'accessibility']]) {
   const L = legalEn[key];
-  page(file, {
-    title: L.title, desc: `${L.title} – Spice Route Inn`,
-    body: `
-<section class="legal-hero"><div class="wrap"><p class="eyebrow">Spice Route Inn</p><h1>${L.title}</h1><p>${L.updated}</p></div></section>
-<section class="sec"><div class="wrap"><article class="prose prose--legal">${L.html}</article></div></section>`,
-  });
+  page(file, { title: L.title, desc: `${L.title} – Spice Route Inn`, body: legalBody(L, 'On this page') });
 }
 
 // ---- THANK YOU ----
