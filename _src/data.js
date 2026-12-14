@@ -19,9 +19,9 @@ const site = {
 };
 
 const nav = [
+  ['story.html', 'הסיפור שלנו'],
   ['rooms.html', 'אפשרויות לינה'],
   ['facilities.html', 'מתחם החאן'],
-  ['story.html', 'הסיפור שלנו'],
   ['activities.html', 'אטרקציות בערבה'],
   ['gallery.html', 'גלריה'],
   ['contact.html', 'יצירת קשר'],

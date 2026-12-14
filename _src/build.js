@@ -124,7 +124,7 @@ function header(active, file) {
         </button>
         <div class="lang-menu">${langLinks(file)}</div>
       </div>
-      <a class="btn btn-primary btn-sm" href="${bookingUrl()}" target="_blank" rel="noopener">${t.book}</a>
+      <a class="btn btn-primary btn-sm hdr__cta" href="${bookingUrl()}" target="_blank" rel="noopener">${icon('calendar')} ${t.book}</a>
     </div>
   </div>
 </header>`;
@@ -353,13 +353,9 @@ page('index.html', {
       <div class="intro__stamp"><img src="${IMG}DSC08921.webp" alt="שש-בש ליד המדורה" loading="lazy"></div>
     </div>
   </div>
-  <div class="wrap stats reveal">
-    <div><b>2000</b><span>שנת ההקמה</span></div>
-    <div><b>30</b><span>דונם של מדבר</span></div>
-    <div><b>5</b><span>סגנונות לינה</span></div>
-    <div><b>2 ק״מ</b><span>מהעיר הנבטית מואה</span></div>
-  </div>
 </section>
+
+${statsBand([['founded', 2000, '', 'שנת ההקמה'], ['dunes', 30, '', 'דונם של מדבר'], ['tent', 5, '', 'סגנונות לינה'], ['route', 2, 'ק״מ', 'מהעיר הנבטית מואה']], 'החאן במספרים')}
 
 <section class="sec sec--sand">
   <div class="wrap">
@@ -616,7 +612,7 @@ page('contact.html', {
   title: 'צור קשר',
   desc: 'יש לכם שאלה? רוצים לתאם לינה לקבוצה? צוות חאן דרך הבשמים זמין עבורכם. השאירו פרטים, שלחו וואטסאפ או חייגו ונשמח לעזור.',
   body: `
-${pageHero('הזמנות ובירורים', 'צרו איתנו קשר', 'DSC08886.webp', 'עבורנו, האירוח מתחיל עוד לפני שהגעתם למדבר.')}
+${pageHero('הזמנות ובירורים', 'יצירת קשר איתנו', 'DSC08886.webp', 'עבורנו, האירוח מתחיל עוד לפני שהגעתם למדבר.')}
 <section class="sec">
   <div class="wrap contact">
     <div class="contact__info reveal">
@@ -742,13 +738,9 @@ page('index.html', {
       <div class="intro__stamp"><img src="${IMG}DSC08921.webp" alt="Backgammon by the bonfire" loading="lazy"></div>
     </div>
   </div>
-  <div class="wrap stats reveal">
-    <div><b>2000</b><span>Founded</span></div>
-    <div><b>7</b><span>Acres of desert</span></div>
-    <div><b>5</b><span>Ways to stay</span></div>
-    <div><b>2 km</b><span>From the Nabatean city of Moa</span></div>
-  </div>
 </section>
+
+${statsBand([['founded', 2000, '', 'Founded'], ['dunes', 7, '', 'Acres of desert'], ['tent', 5, '', 'Ways to stay'], ['route', 2, 'km', 'From the Nabatean city of Moa']], 'The Inn in numbers')}
 
 <section class="sec sec--sand">
   <div class="wrap">
@@ -1066,5 +1058,22 @@ ${pageHero('Recommended by the Inn', 'What to Do in the Arava', '45-dji_fly_2025
   </div>
 </section>`,
 });
+
+
+// stats band — same effect as the OMBee site: line icons that draw themselves, text rises in, numbers count up from 0
+function statsBand(items, label) {
+  const ICO = {
+    founded: '<path d="M18 8h28M18 56h28"/><path d="M22 8c0 13 20 13 20 24S22 43 22 56"/><path d="M42 8c0 13-20 13-20 24s20 11 20 24"/>',
+    dunes: '<circle cx="46" cy="18" r="7"/><path d="M4 46c8-10 16-10 24-2s18 8 32-6"/><path d="M4 56h56"/>',
+    tent: '<path d="M32 8 6 54h52z"/><path d="M24 54l8-18 8 18"/>',
+    route: '<circle cx="14" cy="50" r="5"/><path d="M18 46c8-8 26-4 28-16"/><path d="M48 6a9 9 0 0 1 9 9c0 7-9 15-9 15s-9-8-9-15a9 9 0 0 1 9-9z"/><circle cx="48" cy="15" r="2.5"/>',
+  };
+  return `
+<section class="stats-band" aria-label="${label}">
+  <div class="wrap stats-row">
+    ${items.map(([ic, n, suf, l]) => `<div class="st-c"><svg class="st-ic" viewBox="0 0 64 64" aria-hidden="true">${ICO[ic]}</svg><div class="st-t"><div class="st-n"><span data-to="${n}">${n}</span>${suf ? `<i>${suf}</i>` : ''}</div><div class="st-l">${l}</div></div></div>`).join('')}
+  </div>
+</section>`;
+}
 
 console.log('done.');

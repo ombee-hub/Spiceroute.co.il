@@ -5,11 +5,15 @@
   const WA = '972523666476';
   const EN = document.documentElement.lang === 'en';
   const RTL = document.documentElement.dir === 'rtl';
+  document.documentElement.classList.add('js');   // CSS fallbacks for no-JS use html:not(.js)
 
   /* header: solid on scroll (always solid on pages without a dark hero) */
   const hdr = $('[data-hdr]');
   const hasHero = $('.hero, .phero, .thanks');
-  const onScroll = () => hdr.classList.toggle('is-solid', !hasHero || scrollY > 40);
+  const onScroll = () => {
+    hdr.classList.toggle('is-solid', !hasHero || scrollY > 40);
+    hdr.classList.toggle('is-scrolled', scrollY > 10);   // desktop: shadow under the header once the page scrolls (like OMBee)
+  };
   onScroll(); addEventListener('scroll', onScroll, { passive: true });
 
   /* mobile menu */
@@ -37,6 +41,34 @@
     if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
   $$('.reveal').forEach(el => io.observe(el));
+
+  /* stats band — same effect as the OMBee site: when the band scrolls into view the icons draw
+     themselves, the text rises in, and every number counts up from 0 (1.4s, ease-out).
+     Like OMBee it runs even with the OS "reduce motion" setting; only "pause animations"
+     in the accessibility menu turns it off. */
+  $$('.stats-band').forEach(band => {
+    const run = () => {
+      band.classList.add('is-in');
+      if (document.documentElement.classList.contains('a11y-noanim-1')) return;
+      band.querySelectorAll('[data-to]').forEach(el => {
+        const to = +el.dataset.to;
+        let t0 = null;
+        el.textContent = '0';
+        const step = t => {
+          if (!t0) t0 = t;
+          const p = Math.min(1, (t - t0) / 1400);
+          el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    };
+    if (!('IntersectionObserver' in window)) { run(); return; }
+    const bo = new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { run(); bo.disconnect(); }
+    }, { threshold: .35 });
+    bo.observe(band);
+  });
 
   /* lightbox */
   const lb = $('[data-lb]');

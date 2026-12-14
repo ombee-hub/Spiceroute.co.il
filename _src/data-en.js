@@ -2,9 +2,9 @@
 // Items marked "translated" did not exist on the English site and were translated from the Hebrew site.
 
 const nav = [
+  ['story.html', 'Our Story'],
   ['rooms.html', 'Accommodation'],
   ['facilities.html', 'The Inn'],
-  ['story.html', 'Our Story'],
   ['activities.html', 'Arava Attractions'],
   ['gallery.html', 'Gallery'],
   ['contact.html', 'Contact Us'],
